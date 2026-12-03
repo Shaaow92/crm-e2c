@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Image from "next/image";
 import { Printer, X } from "lucide-react";
 import { getAppreciationMeta } from "@/lib/constants/domains";
 import {
@@ -60,7 +61,7 @@ export function PdfReportModal({
       {/* Modal Control Bar (hidden on print) */}
       <div className="no-print flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 bg-white px-6 py-3.5 shadow-sm">
         <div className="flex flex-wrap items-center gap-4">
-          <h2 className="text-sm font-extrabold text-[#16243E]">
+          <h2 className="text-sm font-extrabold text-[#1E1B18]">
             Aperçu du rapport PDF / Impression
           </h2>
           <label className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-700 cursor-pointer">
@@ -93,7 +94,7 @@ export function PdfReportModal({
           <button
             type="button"
             onClick={() => window.print()}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#16243E] px-4 py-2 text-xs font-semibold text-white hover:bg-[#23385D] cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[#E85C2A] px-4 py-2 text-xs font-semibold text-white hover:bg-[#CF4B1B] cursor-pointer"
           >
             <Printer className="h-4 w-4" />
             Enregistrer en PDF / Imprimer
@@ -137,18 +138,30 @@ export function PdfReportModal({
             </div>
           </div>
 
-          {/* Report Header */}
-          <div className="flex items-end justify-between border-b-2 border-[#16243E] pb-4">
-            <div>
-              <div className="text-xs font-bold uppercase tracking-wider text-blue-700">
-                École de la Deuxième Chance · CRM Stages
+          {/* Report Header with Official E2C Logo */}
+          <div className="flex items-center justify-between border-b-2 border-[#E85C2A] pb-4 gap-4">
+            <div className="flex items-center gap-4">
+              <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl border border-[#EDE6DE] bg-white">
+                <Image
+                  src="/logo-e2c.png"
+                  alt="Logo E2C Hauts-de-Seine"
+                  width={64}
+                  height={64}
+                  unoptimized
+                  className="h-full w-full scale-115 object-contain"
+                />
               </div>
-              <h1 className="mt-1 text-2xl font-extrabold text-[#16243E]">
-                {title}
-              </h1>
-              <p className="text-xs text-slate-500 mt-0.5">{subtitle}</p>
+              <div>
+                <div className="text-xs font-bold uppercase tracking-wider text-[#E85C2A]">
+                  École de la Deuxième Chance · Hauts-de-Seine
+                </div>
+                <h1 className="mt-0.5 text-2xl font-extrabold text-[#1E1B18]">
+                  {title}
+                </h1>
+                <p className="text-xs text-slate-500 mt-0.5">{subtitle}</p>
+              </div>
             </div>
-            <div className="text-right text-xs text-slate-500">
+            <div className="text-right text-xs text-slate-500 shrink-0">
               Édité le {generatedDate}
             </div>
           </div>
@@ -207,8 +220,8 @@ export function PdfReportModal({
                 <h3 className="text-sm font-extrabold text-[#16243E] mb-2">
                   Classement : ce qui plaît le plus par grand domaine
                 </h3>
-                <table className="w-full border-collapse text-xs border border-slate-200">
-                  <thead className="bg-[#EEF2F7] text-[#16243E]">
+                <table className="w-full border-collapse text-xs border border-[#EDE6DE]">
+                  <thead className="bg-[#FFF4EE] text-[#1E1B18]">
                     <tr>
                       <th className="border border-slate-200 px-3 py-2 text-left">
                         Rang
@@ -308,8 +321,8 @@ export function PdfReportModal({
               <h3 className="text-sm font-extrabold text-[#16243E]">
                 Détail individuel des stages ({enriched.length})
               </h3>
-              <table className="w-full border-collapse text-[11px] border border-slate-200">
-                <thead className="bg-[#EEF2F7] text-[#16243E]">
+              <table className="w-full border-collapse text-[11px] border border-[#EDE6DE]">
+                <thead className="bg-[#FFF4EE] text-[#1E1B18]">
                   <tr>
                     <th className="border border-slate-200 px-2.5 py-1.5 text-left">
                       Stagiaire

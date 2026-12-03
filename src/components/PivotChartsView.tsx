@@ -368,7 +368,7 @@ export function PivotChartsView({
                 <button
                   type="button"
                   onClick={resetFilters}
-                  className="text-xs font-semibold text-blue-600 hover:underline ml-1 cursor-pointer"
+                  className="text-xs font-semibold text-[#E85C2A] hover:underline ml-1 cursor-pointer"
                 >
                   Effacer filtres
                 </button>
@@ -379,10 +379,10 @@ export function PivotChartsView({
       </div>
 
       {/* Clean Pivot Table */}
-      <div className="print-break-inside-avoid rounded-2xl border border-slate-200/70 bg-white p-5">
+      <div className="print-break-inside-avoid rounded-2xl border border-[#EDE6DE] bg-white p-5">
         <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
           <div>
-            <h3 className="text-sm font-bold text-[#16243E]">
+            <h3 className="text-sm font-bold text-[#1E1B18]">
               {DIMENSION_LABELS[rowDim]} × {DIMENSION_LABELS[colDim]}
             </h3>
             <p className="text-xs text-slate-400">
@@ -419,7 +419,7 @@ export function PivotChartsView({
                       </span>
                     </th>
                   ))}
-                  <th className="pl-3 py-2.5 text-center font-bold text-[#16243E]">
+                  <th className="pl-3 py-2.5 text-center font-bold text-[#1E1B18]">
                     Total
                   </th>
                 </tr>
@@ -428,8 +428,8 @@ export function PivotChartsView({
                 {pivot.rowKeys.map((r) => {
                   const rowTotal = pivot.rowTotals[r.key];
                   return (
-                    <tr key={r.key} className="hover:bg-slate-50/70">
-                      <td className="py-2.5 pr-4 font-semibold text-[#16243E] whitespace-nowrap">
+                    <tr key={r.key} className="hover:bg-[#FAF8F5]">
+                      <td className="py-2.5 pr-4 font-semibold text-[#1E1B18] whitespace-nowrap">
                         <span className="inline-flex items-center gap-2">
                           {r.color && (
                             <span
@@ -458,7 +458,7 @@ export function PivotChartsView({
                               cell ? getCellIntensityClass(cell) : ""
                             } ${
                               clickable
-                                ? "cursor-pointer hover:ring-1 hover:ring-blue-400"
+                                ? "cursor-pointer hover:ring-1 hover:ring-[#E85C2A]"
                                 : ""
                             }`}
                           >
@@ -475,7 +475,7 @@ export function PivotChartsView({
                             });
                           }
                         }}
-                        className="pl-3 py-2.5 text-center font-mono font-bold text-[#16243E] cursor-pointer hover:text-blue-700"
+                        className="pl-3 py-2.5 text-center font-mono font-bold text-[#1E1B18] cursor-pointer hover:text-[#E85C2A]"
                       >
                         {rowTotal?.formattedValue ?? "—"}
                       </td>
@@ -484,7 +484,7 @@ export function PivotChartsView({
                 })}
               </tbody>
               <tfoot>
-                <tr className="border-t border-slate-200 font-bold text-[#16243E]">
+                <tr className="border-t border-slate-200 font-bold text-[#1E1B18]">
                   <td className="py-2.5 pr-4">Total</td>
                   {pivot.colKeys.map((c) => {
                     const colTotal = pivot.colTotals[c.key];
@@ -499,7 +499,7 @@ export function PivotChartsView({
                             });
                           }
                         }}
-                        className="px-3 py-2.5 text-center font-mono cursor-pointer hover:text-blue-700"
+                        className="px-3 py-2.5 text-center font-mono cursor-pointer hover:text-[#E85C2A]"
                       >
                         {colTotal?.formattedValue ?? "—"}
                       </td>
@@ -531,8 +531,8 @@ export function PivotChartsView({
                   }}
                   className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition cursor-pointer ${
                     active
-                      ? "bg-[#16243E] text-white"
-                      : "text-slate-600 hover:text-[#16243E]"
+                      ? "bg-[#E85C2A] text-white"
+                      : "text-[#575049] hover:text-[#1E1B18]"
                   }`}
                 >
                   {m.label}
@@ -548,8 +548,8 @@ export function PivotChartsView({
             }
             className={`inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-semibold transition cursor-pointer ${
               layoutMode === "grid4"
-                ? "border-blue-300 bg-blue-50 text-blue-700"
-                : "border-slate-200 bg-white text-slate-600 hover:text-[#16243E]"
+                ? "border-[#FDBA74] bg-[#FFF4EE] text-[#C9471A]"
+                : "border-[#EDE6DE] bg-white text-[#575049] hover:text-[#1E1B18]"
             }`}
           >
             <LayoutGrid className="h-3.5 w-3.5" />
@@ -604,7 +604,7 @@ export function PivotChartsView({
           <div className="flex max-h-[85vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl">
             <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4">
               <div>
-                <h4 className="text-sm font-bold text-[#16243E]">
+                <h4 className="text-sm font-bold text-[#1E1B18]">
                   {drillDown.title}
                 </h4>
                 <p className="text-xs text-slate-500">
@@ -663,7 +663,7 @@ export function PivotChartsView({
                             setDrillDown(null);
                             onOpenTrainee(trainee.id);
                           }}
-                          className="rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-semibold text-blue-600 hover:bg-blue-50 cursor-pointer"
+                          className="rounded-lg border border-[#EDE6DE] px-2.5 py-1.5 text-xs font-semibold text-[#E85C2A] hover:bg-[#FFF4EE] cursor-pointer"
                         >
                           Fiche →
                         </button>

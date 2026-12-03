@@ -119,8 +119,8 @@ export function InternshipModal({
   return (
     <div className="no-print fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-xs">
       <div className="flex max-h-[92vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl">
-        <div className="flex items-center justify-between border-b border-slate-200 bg-[#F7F6F2] px-6 py-4">
-          <h2 className="text-base font-bold text-[#16243E]">
+        <div className="flex items-center justify-between border-b border-[#EDE6DE] bg-[#FAF8F5] px-6 py-4">
+          <h2 className="text-base font-bold text-[#1E1B18]">
             {editingInternship ? "Modifier le stage" : "Enregistrer un nouveau stage"}
           </h2>
           <button
@@ -160,7 +160,7 @@ export function InternshipModal({
                 <button
                   type="button"
                   onClick={() => setCreatingDomain((v) => !v)}
-                  className="inline-flex items-center gap-1 text-[11px] font-semibold text-blue-600 hover:underline cursor-pointer"
+                  className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#E85C2A] hover:underline cursor-pointer"
                 >
                   <Plus className="h-3 w-3" />
                   Nouveau domaine
@@ -182,8 +182,8 @@ export function InternshipModal({
           </div>
 
           {creatingDomain && (
-            <div className="rounded-xl border border-blue-200 bg-blue-50/70 p-3 space-y-2">
-              <div className="text-xs font-bold text-blue-900">
+            <div className="rounded-xl border border-[#FED7AA] bg-[#FFF4EE] p-3 space-y-2">
+              <div className="text-xs font-bold text-[#9A3412]">
                 Créer rapidement un nouveau grand domaine
               </div>
               <div className="flex flex-wrap items-center gap-2">
@@ -192,7 +192,7 @@ export function InternshipModal({
                   value={newDomainName}
                   onChange={(e) => setNewDomainName(e.target.value)}
                   placeholder="Ex : Culture & Spectacle"
-                  className="flex-1 min-w-[180px] rounded-lg border border-blue-200 bg-white px-3 py-1.5 text-xs"
+                  className="flex-1 min-w-[180px] rounded-lg border border-[#FED7AA] bg-white px-3 py-1.5 text-xs"
                 />
                 <div className="flex items-center gap-1">
                   {DOMAIN_COLOR_PALETTE.slice(0, 6).map((c) => (
@@ -210,7 +210,7 @@ export function InternshipModal({
                 <button
                   type="button"
                   onClick={handleAddQuickDomain}
-                  className="rounded-lg bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-blue-700 cursor-pointer"
+                  className="rounded-lg bg-[#E85C2A] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#CF4B1B] cursor-pointer"
                 >
                   Ajouter
                 </button>
@@ -369,7 +369,7 @@ export function InternshipModal({
             </button>
             <button
               type="submit"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#2563EB] px-4 py-2 text-xs font-semibold text-white hover:bg-[#1D4ED8] cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[#E85C2A] px-4 py-2 text-xs font-semibold text-white hover:bg-[#CF4B1B] cursor-pointer"
             >
               <Save className="h-4 w-4" />
               Enregistrer le stage

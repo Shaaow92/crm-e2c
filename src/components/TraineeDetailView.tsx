@@ -225,15 +225,15 @@ export function TraineeDetailView({
   return (
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
       {/* Left Directory */}
-      <aside className="rounded-2xl border border-slate-200/70 bg-white p-4 lg:col-span-4 flex flex-col max-h-[calc(100vh-150px)]">
+      <aside className="rounded-2xl border border-[#EDE6DE] bg-white p-4 lg:col-span-4 flex flex-col max-h-[calc(100vh-150px)]">
         <div className="flex items-center justify-between gap-2 mb-3">
-          <h2 className="text-sm font-bold text-[#16243E]">
+          <h2 className="text-sm font-bold text-[#1E1B18]">
             Stagiaires ({filteredTrainees.length})
           </h2>
           <button
             type="button"
             onClick={openNewTraineeModal}
-            className="inline-flex items-center gap-1 rounded-lg bg-[#16243E] px-2.5 py-1.5 text-xs font-semibold text-white hover:bg-[#24385D] cursor-pointer"
+            className="inline-flex items-center gap-1 rounded-lg bg-[#E85C2A] px-2.5 py-1.5 text-xs font-semibold text-white hover:bg-[#CF4B1B] cursor-pointer"
           >
             <UserPlus className="h-3.5 w-3.5" />
             Nouveau
@@ -248,7 +248,7 @@ export function TraineeDetailView({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Rechercher nom, métier, domaine…"
-              className="w-full rounded-lg border border-slate-200 bg-slate-50/70 pl-8 pr-3 py-2 text-xs focus:border-blue-400 focus:bg-white focus:outline-none"
+              className="w-full rounded-lg border border-slate-200 bg-slate-50/70 pl-8 pr-3 py-2 text-xs focus:border-[#E85C2A] focus:bg-white focus:outline-none"
             />
           </div>
 
@@ -302,12 +302,12 @@ export function TraineeDetailView({
                   onClick={() => onSelectTrainee(t.id)}
                   className={`w-full rounded-xl px-3 py-2.5 text-left transition cursor-pointer my-0.5 ${
                     selected
-                      ? "bg-blue-50/80 ring-1 ring-blue-300"
-                      : "hover:bg-slate-50"
+                      ? "bg-[#FFF4EE] ring-1 ring-[#FDBA74]"
+                      : "hover:bg-[#FAF8F5]"
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-bold text-[#16243E] truncate">
+                    <span className="text-xs font-bold text-[#1E1B18] truncate">
                       {t.nom.toUpperCase()} {t.prenom}
                     </span>
                     <span
@@ -346,16 +346,16 @@ export function TraineeDetailView({
         ) : (
           <>
             {/* Clean Profile Card */}
-            <div className="rounded-2xl border border-slate-200/70 bg-white p-6">
+            <div className="rounded-2xl border border-[#EDE6DE] bg-white p-6">
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div className="flex items-start gap-4">
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#16243E] text-base font-extrabold text-white">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#E85C2A] text-base font-extrabold text-white">
                     {activeTrainee.prenom.slice(0, 1).toUpperCase()}
                     {activeTrainee.nom.slice(0, 1).toUpperCase()}
                   </div>
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
-                      <h2 className="text-lg font-extrabold text-[#16243E]">
+                      <h2 className="text-lg font-extrabold text-[#1E1B18]">
                         {activeTrainee.prenom} {activeTrainee.nom.toUpperCase()}
                       </h2>
                       <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-semibold text-slate-600">
@@ -429,7 +429,7 @@ export function TraineeDetailView({
                   </span>
                   <span className="text-slate-600">
                     Orientation :{" "}
-                    <strong className="text-[#16243E]">
+                    <strong className="text-[#1E1B18]">
                       {personalHighlights.confirmed.length > 0
                         ? domainMap.get(
                             personalHighlights.confirmed[0].domainId,
@@ -442,15 +442,15 @@ export function TraineeDetailView({
             </div>
 
             {/* Clean Stages List */}
-            <div className="rounded-2xl border border-slate-200/70 bg-white p-6">
+            <div className="rounded-2xl border border-[#EDE6DE] bg-white p-6">
               <div className="flex items-center justify-between gap-3 mb-4">
-                <h3 className="text-sm font-bold text-[#16243E]">
+                <h3 className="text-sm font-bold text-[#1E1B18]">
                   Parcours de stages ({activeStages.length})
                 </h3>
                 <button
                   type="button"
                   onClick={() => onOpenAddInternship(activeTrainee.id)}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#2563EB] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#1D4ED8] cursor-pointer"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#E85C2A] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#CF4B1B] cursor-pointer"
                 >
                   <Plus className="h-3.5 w-3.5" />
                   Ajouter un stage
@@ -498,7 +498,7 @@ export function TraineeDetailView({
                               </span>
                             </div>
 
-                            <h4 className="text-sm font-bold text-[#16243E]">
+                            <h4 className="text-sm font-bold text-[#1E1B18]">
                               {s.sousMetier}
                             </h4>
                             <p className="text-xs text-slate-500">
@@ -551,7 +551,7 @@ export function TraineeDetailView({
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-xs">
           <div className="w-full max-w-lg rounded-2xl border border-slate-200 bg-white shadow-2xl overflow-hidden">
             <div className="flex items-center justify-between border-b border-slate-100 px-6 py-4">
-              <h3 className="text-base font-bold text-[#16243E]">
+              <h3 className="text-base font-bold text-[#1E1B18]">
                 {editingTrainee ? "Modifier la fiche" : "Ajouter un stagiaire"}
               </h3>
               <button
@@ -669,7 +669,7 @@ export function TraineeDetailView({
                 </button>
                 <button
                   type="submit"
-                  className="rounded-lg bg-[#2563EB] px-4 py-2 text-xs font-semibold text-white hover:bg-[#1D4ED8] cursor-pointer"
+                  className="rounded-lg bg-[#E85C2A] px-4 py-2 text-xs font-semibold text-white hover:bg-[#CF4B1B] cursor-pointer"
                 >
                   Enregistrer
                 </button>
