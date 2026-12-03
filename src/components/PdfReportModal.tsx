@@ -10,6 +10,7 @@ import {
   type EnrichedInternship,
   type GlobalSummary,
 } from "@/lib/analytics/pivotEngine";
+import { LOGO_SRC } from "@/lib/constants/assets";
 import { PivotChartSvg } from "@/components/PivotChartSvg";
 
 interface PdfReportModalProps {
@@ -143,7 +144,7 @@ export function PdfReportModal({
             <div className="flex items-center gap-4">
               <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl border border-[#EDE6DE] bg-white">
                 <Image
-                  src="/logo-e2c.png"
+                  src={LOGO_SRC}
                   alt="Logo E2C Hauts-de-Seine"
                   width={64}
                   height={64}

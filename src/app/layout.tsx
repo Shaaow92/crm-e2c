@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import { LOGO_SRC } from "@/lib/constants/assets";
 import "./globals.css";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -19,7 +20,7 @@ export const metadata: Metadata = {
   description:
     "CRM pour l'École de la Deuxième Chance des Hauts-de-Seine : import UP2C, suivi individuel des stages, tableau croisé dynamique et analyse des domaines préférés.",
   icons: {
-    icon: "/logo-e2c.png",
+    icon: LOGO_SRC,
   },
 };
 

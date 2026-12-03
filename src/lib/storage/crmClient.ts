@@ -1,9 +1,42 @@
-import { createSeedDatabase } from "@/lib/storage/seedData";
+import {
+  CURRENT_SEED_VERSION,
+  createEmptyDatabase,
+  createSeedDatabase,
+} from "@/lib/storage/seedData";
 import type { CrmDatabase } from "@/types/crm";
 
 const LOCAL_CACHE_KEY = "e2c_crm_cache_v1";
+const IS_STATIC_EXPORT = process.env.NEXT_PUBLIC_STATIC_EXPORT === "true";
+
+function readBrowserStorage(): CrmDatabase {
+  try {
+    const cached = localStorage.getItem(LOCAL_CACHE_KEY);
+    if (cached) {
+      const parsed = JSON.parse(cached) as CrmDatabase;
+      if (parsed.isDemoData && parsed.seedVersion !== CURRENT_SEED_VERSION) {
+        const upgraded = createSeedDatabase();
+        localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify(upgraded));
+        return upgraded;
+      }
+      return parsed;
+    }
+  } catch {
+    // Ignore storage/JSON errors
+  }
+  const seed = createSeedDatabase();
+  try {
+    localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify(seed));
+  } catch {
+    // Ignore storage quota errors
+  }
+  return seed;
+}
 
 export async function fetchCrmDatabase(): Promise<CrmDatabase> {
+  if (IS_STATIC_EXPORT) {
+    return readBrowserStorage();
+  }
+
   try {
     const res = await fetch("/api/crm", {
       method: "GET",
@@ -20,28 +53,30 @@ export async function fetchCrmDatabase(): Promise<CrmDatabase> {
     }
     return db;
   } catch {
-    try {
-      const cached = localStorage.getItem(LOCAL_CACHE_KEY);
-      if (cached) {
-        return JSON.parse(cached) as CrmDatabase;
-      }
-    } catch {
-      // Ignore JSON errors
-    }
-    return createSeedDatabase();
+    return readBrowserStorage();
   }
 }
 
 export async function saveCrmDatabase(db: CrmDatabase): Promise<CrmDatabase> {
+  const stamped: CrmDatabase = {
+    ...db,
+    updatedAt: new Date().toISOString(),
+  };
+
   try {
-    localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify(db));
+    localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify(stamped));
   } catch {
     // Ignore storage quota errors
   }
+
+  if (IS_STATIC_EXPORT) {
+    return stamped;
+  }
+
   const res = await fetch("/api/crm", {
     method: "PUT",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(db),
+    body: JSON.stringify(stamped),
   });
   if (!res.ok) {
     throw new Error("Erreur lors de la sauvegarde locale sur le serveur.");
@@ -52,6 +87,17 @@ export async function saveCrmDatabase(db: CrmDatabase): Promise<CrmDatabase> {
 export async function resetCrmDatabase(
   action: "reset_demo" | "clear_all",
 ): Promise<CrmDatabase> {
+  if (IS_STATIC_EXPORT) {
+    const next =
+      action === "reset_demo" ? createSeedDatabase() : createEmptyDatabase();
+    try {
+      localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify(next));
+    } catch {
+      // Ignore
+    }
+    return next;
+  }
+
   const res = await fetch("/api/crm", {
     method: "POST",
     headers: { "Content-Type": "application/json" },

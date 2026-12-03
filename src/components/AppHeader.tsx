@@ -11,6 +11,7 @@ import {
   Trash2,
   Upload,
 } from "lucide-react";
+import { LOGO_SRC } from "@/lib/constants/assets";
 import type { AppView } from "@/types/crm";
 
 interface AppHeaderProps {
@@ -72,7 +73,7 @@ export function AppHeader({
             <div className="flex items-center gap-3">
               <div className="relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[#EDE6DE] bg-white shadow-2xs">
                 <Image
-                  src="/logo-e2c.png"
+                  src={LOGO_SRC}
                   alt="Logo E2C Hauts-de-Seine"
                   width={44}
                   height={44}
