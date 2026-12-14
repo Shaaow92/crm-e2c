@@ -1,0 +1,87 @@
+/* ===== CRM E2C — styles complémentaires ===== */
+
+.nav-btn {
+  display: flex; align-items: center; gap: .75rem;
+  width: 100%; padding: .65rem .85rem; border-radius: .75rem;
+  font-size: .875rem; font-weight: 600; color: #cbd5e1;
+  transition: background .15s, color .15s;
+}
+.nav-btn:hover { background: rgba(255,255,255,.07); color: #fff; }
+.nav-btn.active { background: #06b6d4; color: #0e2337; box-shadow: 0 8px 20px -8px rgba(6,182,212,.6); }
+
+.card {
+  background: #fff; border-radius: 1rem; padding: 1.25rem;
+  box-shadow: 0 1px 3px rgba(14,35,55,.08), 0 8px 24px -12px rgba(14,35,55,.18);
+  border: 1px solid #eef2f7;
+}
+
+.kpi-card {
+  background: #fff; border-radius: 1rem; padding: 1.1rem 1.25rem;
+  box-shadow: 0 1px 3px rgba(14,35,55,.08), 0 8px 24px -12px rgba(14,35,55,.18);
+  border: 1px solid #eef2f7;
+}
+.kpi-label { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: #64748b; }
+.kpi-value { font-size: 1.9rem; font-weight: 800; color: #1a3650; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.kpi-icon { display: inline-flex; padding: .55rem; border-radius: .75rem; }
+
+.input {
+  width: 100%; border: 1px solid #e2e8f0; border-radius: .65rem;
+  padding: .55rem .75rem; font-size: .875rem; background: #fff; color: #1e293b;
+  outline: none; transition: border-color .15s, box-shadow .15s;
+}
+.input:focus { border-color: #06b6d4; box-shadow: 0 0 0 3px rgba(6,182,212,.15); }
+
+.btn-primary {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  background: #0e7490; color: #fff; font-weight: 700; font-size: .875rem;
+  padding: .6rem 1rem; border-radius: .65rem; transition: background .15s, transform .1s;
+}
+.btn-primary:hover { background: #155e75; }
+.btn-primary:active { transform: scale(.98); }
+
+.btn-ghost {
+  display: inline-flex; align-items: center; justify-content: center; gap: .4rem;
+  border: 1px solid #e2e8f0; color: #334155; font-weight: 600; font-size: .875rem;
+  padding: .55rem .8rem; border-radius: .65rem; background: #fff; transition: background .15s;
+}
+.btn-ghost:hover { background: #f1f5f9; }
+
+.badge {
+  display: inline-flex; align-items: center; gap: .3rem;
+  font-size: .68rem; font-weight: 700; padding: .2rem .55rem; border-radius: 999px;
+  white-space: nowrap;
+}
+
+.chip-filtre {
+  display: inline-flex; align-items: center; gap: .4rem;
+  font-size: .75rem; font-weight: 700; padding: .35rem .7rem; border-radius: 999px;
+  border: 1px solid #e2e8f0; background: #fff; color: #475569; transition: all .15s;
+}
+.chip-filtre:hover { border-color: #67e8f9; }
+.chip-filtre.active { background: #0e2337; color: #fff; border-color: #0e2337; }
+.chip-filtre .dot { width: .55rem; height: .55rem; border-radius: 999px; }
+
+/* Marqueur carte coloré par domaine */
+.marker-dot {
+  width: 22px; height: 22px; border-radius: 999px 999px 999px 4px;
+  transform: rotate(-45deg); border: 2.5px solid #fff;
+  box-shadow: 0 2px 6px rgba(0,0,0,.35); background: #0ea5e9;
+}
+.marker-dot-inner { width: 100%; height: 100%; border-radius: inherit; transform: rotate(45deg) scale(.45); background: rgba(255,255,255,.9); }
+
+.leaflet-popup-content-wrapper { border-radius: .9rem; }
+.leaflet-popup-content { margin: .7rem .9rem; font-family: Inter, sans-serif; }
+
+.stage-card { transition: box-shadow .15s, transform .15s; cursor: pointer; }
+.stage-card:hover { box-shadow: 0 4px 14px rgba(14,35,55,.14); transform: translateY(-2px); }
+
+.timeline-item { position: relative; padding-left: 1.4rem; }
+.timeline-item::before {
+  content: ''; position: absolute; left: .34rem; top: .4rem; bottom: -.9rem;
+  width: 2px; background: #e2e8f0;
+}
+.timeline-item:last-child::before { display: none; }
+.timeline-dot {
+  position: absolute; left: 0; top: .25rem; width: .75rem; height: .75rem;
+  border-radius: 999px; border: 2px solid #fff; box-shadow: 0 0 0 1px #e2e8f0;
+}

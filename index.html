@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E2C — CRM Stages & Réseau Entreprises</title>
+
+  <!-- Tailwind CSS (CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              50:  '#f0f6fb', 100: '#dce9f3', 200: '#c0d7e9', 300: '#94bcd8',
+              400: '#6499c2', 500: '#4180ae', 600: '#2f6692', 700: '#285276',
+              800: '#204361', 900: '#1a3650', 950: '#0e2337'
+            }
+          },
+          fontFamily: { sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'] },
+          boxShadow: { card: '0 1px 3px rgba(14,35,55,.08), 0 8px 24px -12px rgba(14,35,55,.18)' }
+        }
+      }
+    };
+  </script>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+
+  <!-- jsPDF (export PDF des graphiques) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js"></script>
+
+  <!-- Leaflet + MarkerCluster -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
+  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@0.462.0/dist/umd/lucide.min.js"></script>
+
+  <!-- Police Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="bg-[#f6f8fb] font-sans text-slate-800 antialiased">
+
+  <div class="flex min-h-screen">
+
+    <!-- ===== Barre latérale ===== -->
+    <aside id="sidebar"
+      class="fixed inset-y-0 left-0 z-40 w-64 bg-navy-900 text-white flex flex-col transform -translate-x-full md:translate-x-0 transition-transform duration-300 shadow-xl">
+      <div class="flex items-center gap-3 px-5 h-16 border-b border-white/10">
+        <div class="w-9 h-9 rounded-xl bg-cyan-500 flex items-center justify-center shadow-lg shadow-cyan-500/30">
+          <i data-lucide="graduation-cap" class="w-5 h-5 text-navy-950"></i>
+        </div>
+        <div>
+          <p class="font-extrabold leading-tight tracking-tight">E2C CRM</p>
+          <p class="text-[11px] text-cyan-300/90 font-medium">Stages &amp; entreprises</p>
+        </div>
+      </div>
+
+      <nav class="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
+        <button data-view="dashboard" class="nav-btn active">
+          <i data-lucide="layout-dashboard" class="w-5 h-5"></i><span>Tableau de bord</span>
+        </button>
+        <button data-view="explorer" class="nav-btn">
+          <i data-lucide="users" class="w-5 h-5"></i><span>Stagiaires &amp; domaines</span>
+        </button>
+        <button data-view="carte" class="nav-btn">
+          <i data-lucide="map-pin" class="w-5 h-5"></i><span>Carte des entreprises</span>
+        </button>
+        <button data-view="gestion" class="nav-btn">
+          <i data-lucide="database" class="w-5 h-5"></i><span>Gestion &amp; import</span>
+        </button>
+      </nav>
+
+      <div class="px-5 py-4 border-t border-white/10 text-[11px] text-slate-300/80">
+        <p class="font-semibold text-white/90">École de la 2<sup>e</sup> Chance</p>
+        <p>Pilotage des stages &amp; réseau partenaires</p>
+      </div>
+    </aside>
+    <div id="sidebar-backdrop" class="fixed inset-0 bg-navy-950/50 z-30 hidden md:hidden"></div>
+
+    <!-- ===== Contenu principal ===== -->
+    <div class="flex-1 md:ml-64 flex flex-col min-h-screen min-w-0">
+
+      <header class="sticky top-0 z-20 bg-white/85 backdrop-blur border-b border-slate-200 h-16 flex items-center gap-3 px-4 md:px-8">
+        <button id="btn-menu" class="md:hidden p-2 rounded-lg hover:bg-slate-100 text-navy-800">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+        <h1 id="page-title" class="font-extrabold text-navy-900 text-lg tracking-tight">Tableau de bord</h1>
+        <span id="page-sub" class="hidden sm:block text-xs text-slate-500 mt-0.5">Vue d’ensemble des stages et du réseau d’entreprises partenaires</span>
+        <div class="ml-auto flex items-center gap-2 text-xs text-slate-500">
+          <span class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-cyan-50 text-cyan-700 font-semibold">
+            <span class="w-2 h-2 rounded-full bg-cyan-500 animate-pulse"></span> Données de démonstration
+          </span>
+        </div>
+      </header>
+
+      <main class="flex-1 p-4 md:p-8 min-w-0">
+
+        <!-- ================= VUE A : TABLEAU DE BORD ================= -->
+        <section id="view-dashboard" class="view space-y-6">
+          <!-- KPIs -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+            <div class="kpi-card">
+              <div class="flex items-start justify-between">
+                <div>
+                  <p class="kpi-label">Stagiaires suivis</p>
+                  <p id="kpi-stagiaires" class="kpi-value">—</p>
+                </div>
+                <span class="kpi-icon bg-cyan-100 text-cyan-700"><i data-lucide="users" class="w-5 h-5"></i></span>
+              </div>
+              <p class="text-xs text-slate-400 mt-1">Jeunes accompagnés par l’E2C</p>
+            </div>
+            <div class="kpi-card">
+              <div class="flex items-start justify-between">
+                <div>
+                  <p class="kpi-label">Stages réalisés</p>
+                  <p id="kpi-stages" class="kpi-value">—</p>
+                </div>
+                <span class="kpi-icon bg-amber-100 text-amber-700"><i data-lucide="briefcase" class="w-5 h-5"></i></span>
+              </div>
+              <p class="text-xs text-slate-400 mt-1">Historique complet des immersions</p>
+            </div>
+            <div class="kpi-card">
+              <div class="flex items-start justify-between">
+                <div>
+                  <p class="kpi-label">Entreprises partenaires</p>
+                  <p id="kpi-entreprises" class="kpi-value">—</p>
+                </div>
+                <span class="kpi-icon bg-emerald-100 text-emerald-700"><i data-lucide="building-2" class="w-5 h-5"></i></span>
+              </div>
+              <p class="text-xs text-slate-400 mt-1">Lieux d’accueil géolocalisés en France</p>
+            </div>
+            <div class="kpi-card">
+              <div class="flex items-start justify-between">
+                <div>
+                  <p class="kpi-label">Satisfaction / embauche</p>
+                  <p id="kpi-satisfaction" class="kpi-value">—</p>
+                </div>
+                <span class="kpi-icon bg-violet-100 text-violet-700"><i data-lucide="thumbs-up" class="w-5 h-5"></i></span>
+              </div>
+              <p id="kpi-satisfaction-sub" class="text-xs text-slate-400 mt-1">Retours positifs + embauches à la clé</p>
+            </div>
+          </div>
+
+          <!-- Graphiques -->
+          <div class="grid grid-cols-1 xl:grid-cols-5 gap-4">
+            <div class="card xl:col-span-3">
+              <div class="flex items-center justify-between mb-1">
+                <h2 class="font-bold text-navy-900">Stages par domaine de métier</h2>
+                <span class="text-[11px] font-semibold text-cyan-700 bg-cyan-50 rounded-full px-2.5 py-1 flex items-center gap-1">
+                  <i data-lucide="mouse-pointer-click" class="w-3.5 h-3.5"></i> Cliquez pour filtrer
+                </span>
+              </div>
+              <p class="text-xs text-slate-400 mb-3">Cliquez sur une barre pour ouvrir la liste des stagiaires et entreprises du domaine.</p>
+              <div class="relative h-80"><canvas id="chart-domaines"></canvas></div>
+            </div>
+            <div class="card xl:col-span-2">
+              <h2 class="font-bold text-navy-900 mb-1">Statut des stagiaires</h2>
+              <p class="text-xs text-slate-400 mb-3">Situation actuelle de chaque jeune suivi.</p>
+              <div class="relative h-80"><canvas id="chart-statuts"></canvas></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="flex items-center justify-between mb-1">
+              <h2 class="font-bold text-navy-900">Évolution des placements de stages — année 2025</h2>
+              <button id="btn-pdf-evolution" class="btn-ghost !py-1.5 !text-xs">
+                <i data-lucide="file-text" class="w-3.5 h-3.5"></i> Exporter en PDF
+              </button>
+            </div>
+            <p class="text-xs text-slate-400 mb-3">Nombre de stages commencés chaque mois (jamais à zéro sur l’année).</p>
+            <div class="relative h-64"><canvas id="chart-mois"></canvas></div>
+          </div>
+        </section>
+
+        <!-- ================= VUE B : EXPLORATEUR ================= -->
+        <section id="view-explorer" class="view hidden space-y-5">
+          <div class="card">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+              <div class="md:col-span-5 relative">
+                <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                <input id="filtre-recherche" type="text" placeholder="Rechercher un stagiaire, une enseigne, une ville, un maître de stage…"
+                  class="input pl-9" />
+              </div>
+              <div class="md:col-span-3">
+                <select id="filtre-domaine" class="input"></select>
+              </div>
+              <div class="md:col-span-2">
+                <select id="filtre-statut" class="input"></select>
+              </div>
+              <div class="md:col-span-2 flex gap-2">
+                <button id="btn-reset-filtres" class="btn-ghost flex-1"><i data-lucide="rotate-ccw" class="w-4 h-4"></i> Réinitialiser</button>
+              </div>
+            </div>
+            <p id="explorer-count" class="text-xs text-slate-500 mt-3 font-medium"></p>
+            <div id="alerte-domaine" class="hidden mt-3 flex items-center justify-between rounded-xl bg-cyan-50 border border-cyan-200 px-4 py-2.5 text-sm text-cyan-800">
+              <span id="alerte-domaine-texte"></span>
+              <button id="alerte-domaine-close" class="p-1 rounded hover:bg-cyan-100"><i data-lucide="x" class="w-4 h-4"></i></button>
+            </div>
+          </div>
+          <div id="explorer-results" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+        </section>
+
+        <!-- ================= VUE C : CARTE ================= -->
+        <section id="view-carte" class="view hidden space-y-4">
+          <div class="card !py-3">
+            <div class="flex flex-wrap items-center gap-2" id="carte-filtres">
+              <span class="text-xs font-bold text-navy-900 mr-1">Filtrer :</span>
+              <!-- chips injectées en JS -->
+            </div>
+          </div>
+          <div class="card !p-0 overflow-hidden relative isolate" style="height: calc(100vh - 220px); min-height: 480px;">
+            <div id="map" class="absolute inset-0"></div>
+            <div id="map-legend" class="absolute bottom-3 left-3 z-[500] bg-white/95 backdrop-blur rounded-xl shadow-card px-3 py-2 text-[11px] space-y-1"></div>
+          </div>
+        </section>
+
+        <!-- ================= VUE D : GESTION ================= -->
+        <section id="view-gestion" class="view hidden space-y-5">
+          <div class="grid grid-cols-1 xl:grid-cols-2 gap-5">
+
+            <!-- Ajout manuel -->
+            <div class="card">
+              <h2 class="font-bold text-navy-900 flex items-center gap-2"><i data-lucide="user-plus" class="w-5 h-5 text-cyan-600"></i> Ajouter un stagiaire &amp; son stage</h2>
+              <p class="text-xs text-slate-400 mb-4">Le formulaire crée le stagiaire, l’entreprise d’accueil et le maître de stage.</p>
+              <form id="form-ajout" class="grid grid-cols-2 gap-3">
+                <input required name="nom" class="input" placeholder="Nom du stagiaire" />
+                <input required name="prenom" class="input" placeholder="Prénom" />
+                <input required name="age" type="number" min="16" max="25" class="input" placeholder="Âge (16-25)" />
+                <input name="referent" class="input" placeholder="Référent E2C" />
+                <select name="statut" class="input">
+                  <option>En stage</option><option>Stage terminé</option><option>En recherche</option>
+                </select>
+                <select required name="domaine" class="input" id="form-domaine"></select>
+                <input required name="poste" class="input col-span-2" placeholder="Intitulé du poste" />
+                <div class="flex gap-2">
+                  <input required name="dateDebut" type="date" class="input" title="Date de début" />
+                  <input required name="dateFin" type="date" class="input" title="Date de fin" />
+                </div>
+                <select name="evaluation" class="input">
+                  <option>Positif</option><option>À suivre</option><option>Embauche à la clé</option>
+                </select>
+                <input required name="entreprise" class="input col-span-2" placeholder="Nom de l’enseigne" />
+                <input name="adresse" class="input col-span-2" placeholder="Adresse postale de l’entreprise" />
+                <select required name="ville" class="input" id="form-ville"></select>
+                <input name="maitreNom" class="input" placeholder="Nom du maître de stage" />
+                <input name="maitreFonction" class="input" placeholder="Fonction du maître de stage" />
+                <input name="maitreTel" class="input" placeholder="Tél. du maître de stage" />
+                <input name="maitreEmail" class="input" placeholder="Email du maître de stage" />
+                <button type="submit" class="btn-primary col-span-2"><i data-lucide="plus" class="w-4 h-4"></i> Enregistrer le stage</button>
+              </form>
+            </div>
+
+            <!-- Import / Export -->
+            <div class="space-y-5">
+              <div class="card">
+                <h2 class="font-bold text-navy-900 flex items-center gap-2"><i data-lucide="file-up" class="w-5 h-5 text-cyan-600"></i> Importer un fichier (CSV / JSON)</h2>
+                <p class="text-xs text-slate-400 mb-3">Chargez votre propre fichier — par ex. les 20 stagiaires du classeur Excel. Les entreprises sont dédoublonnées automatiquement.</p>
+                <div class="flex flex-wrap gap-2 mb-3">
+                  <button id="btn-sample-json" class="btn-ghost text-xs"><i data-lucide="download" class="w-3.5 h-3.5"></i> Exemple JSON (20 jeunes)</button>
+                  <button id="btn-sample-csv" class="btn-ghost text-xs"><i data-lucide="download" class="w-3.5 h-3.5"></i> Exemple CSV (20 jeunes)</button>
+                </div>
+                <label class="flex items-center justify-center gap-2 border-2 border-dashed border-slate-300 rounded-xl px-4 py-6 cursor-pointer hover:border-cyan-400 hover:bg-cyan-50/50 transition">
+                  <i data-lucide="upload-cloud" class="w-5 h-5 text-cyan-600"></i>
+                  <span class="text-sm font-semibold text-navy-800">Choisir un fichier .csv ou .json</span>
+                  <input id="input-import" type="file" accept=".csv,.json" class="hidden" />
+                </label>
+                <p id="import-result" class="text-xs mt-2 font-medium"></p>
+                <details class="mt-3 text-xs text-slate-500">
+                  <summary class="cursor-pointer font-semibold text-navy-700">Format attendu</summary>
+                  <ul class="list-disc ml-4 mt-1 space-y-0.5">
+                    <li>JSON : tableau de stagiaires, chacun avec un tableau <code>stages</code>.</li>
+                    <li>CSV : une ligne par stage (infos stagiaire répétées). En-têtes : nom, prenom, age, referent, statut, email, tel, domaine, poste, dateDebut, dateFin, evaluation, entreprise, adresse, ville, cp, maitreNom, maitreFonction, maitreTel, maitreEmail.</li>
+                    <li>Le domaine peut être écrit librement (« Santé &amp; Social », « BTP »…).</li>
+                  </ul>
+                </details>
+              </div>
+
+              <div class="card">
+                <h2 class="font-bold text-navy-900 flex items-center gap-2"><i data-lucide="file-down" class="w-5 h-5 text-cyan-600"></i> Exporter en CSV</h2>
+                <p class="text-xs text-slate-400 mb-3">Exporte les stages correspondant aux filtres actifs de l’explorateur (sinon l’intégralité des données). Une ligne par stage.</p>
+                <button id="btn-export" class="btn-primary w-full"><i data-lucide="download" class="w-4 h-4"></i> Exporter les données filtrées en CSV</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- ===== Drawer détail stagiaire ===== -->
+  <div id="drawer-backdrop" class="fixed inset-0 bg-navy-950/50 z-40 hidden"></div>
+  <aside id="drawer"
+    class="fixed inset-y-0 right-0 z-50 w-full max-w-lg bg-white shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div id="drawer-content" class="flex-1 overflow-y-auto"></div>
+  </aside>
+
+  <!-- ===== Toast ===== -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] bg-navy-900 text-white text-sm font-medium px-4 py-2.5 rounded-xl shadow-xl opacity-0 pointer-events-none transition-opacity duration-300"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

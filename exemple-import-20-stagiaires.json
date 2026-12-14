@@ -1,0 +1,182 @@
+[
+  {
+    "nom": "Aubert", "prenom": "Lina", "age": 19, "referent": "Mme Benkhalifa", "statut": "En stage",
+    "email": "lina.aubert@example.com", "tel": "00 00 00 00 01", "adresse": "10 rue des Lucioles, 00000 Val-des-Lucioles",
+    "stages": [
+      { "domaine": "Commerce & Vente", "poste": "Vendeuse", "dateDebut": "2025-09-01", "dateFin": "2025-11-28", "evaluation": "Positif",
+        "entreprise": "Supermarché Lyon", "adresseEntreprise": "12 rue du Commerce, 69007 Lyon", "ville": "Lyon", "cp": "69007",
+        "maitreNom": "Claire Fontaine", "maitreFonction": "Responsable de magasin", "maitreTel": "06 12 34 56 78", "maitreEmail": "claire.fontaine@supermarchelyon.fr" }
+    ]
+  },
+  {
+    "nom": "Benali", "prenom": "Yanis", "age": 22, "referent": "M. Durand", "statut": "Stage terminé",
+    "email": "yanis.benali@example.com", "tel": "00 00 00 00 02", "adresse": "11 allée des Nuages, 00000 Mont-des-Nuages",
+    "stages": [
+      { "domaine": "BTP", "poste": "Maçon", "dateDebut": "2025-03-03", "dateFin": "2025-06-27", "evaluation": "Embauche à la clé",
+        "entreprise": "Maçonnerie Martin", "adresseEntreprise": "5 avenue Jean Jaurès, 75011 Paris", "ville": "Paris", "cp": "75011",
+        "maitreNom": "Paul Richard", "maitreFonction": "Chef de chantier", "maitreTel": "06 23 45 67 89", "maitreEmail": "paul.richard@maconneriemartin.fr" }
+    ]
+  },
+  {
+    "nom": "Caron", "prenom": "Maëlle", "age": 17, "referent": "Mme Lambert", "statut": "En stage",
+    "email": "maelle.caron@example.com", "tel": "00 00 00 00 03", "adresse": "12 avenue des Aurores, 00000 Bois-des-Aurores",
+    "stages": [
+      { "domaine": "Santé & Social", "poste": "Auxiliaire de vie sociale", "dateDebut": "2025-10-06", "dateFin": "2026-01-30", "evaluation": "Positif",
+        "entreprise": "EHPAD Marseille", "adresseEntreprise": "8 boulevard de la Liberté, 13006 Marseille", "ville": "Marseille", "cp": "13006",
+        "maitreNom": "Sophie Durand", "maitreFonction": "Cadre de santé", "maitreTel": "06 34 56 78 90", "maitreEmail": "sophie.durand@ehpadmarseille.fr" }
+    ]
+  },
+  {
+    "nom": "Delmas", "prenom": "Noam", "age": 20, "referent": "M. Petit", "statut": "En recherche",
+    "email": "noam.delmas@example.com", "tel": "00 00 00 00 04", "adresse": "13 impasse des Comètes, 00000 Pré-des-Comètes",
+    "stages": [
+      { "domaine": "Numérique & IT", "poste": "Technicien support informatique", "dateDebut": "2025-01-13", "dateFin": "2025-04-11", "evaluation": "Positif",
+        "entreprise": "ESN Lyon Digital", "adresseEntreprise": "21 rue de la Gare, 69007 Lyon", "ville": "Lyon", "cp": "69007",
+        "maitreNom": "Karim Lopez", "maitreFonction": "Responsable IT", "maitreTel": "06 45 67 89 01", "maitreEmail": "karim.lopez@esnlyondigital.fr" }
+    ]
+  },
+  {
+    "nom": "Diallo", "prenom": "Aïcha", "age": 18, "referent": "Mme Roux", "statut": "En stage",
+    "email": "aicha.diallo@example.com", "tel": "00 00 00 00 05", "adresse": "14 rue des Lucioles, 00000 Val-des-Lucioles",
+    "stages": [
+      { "domaine": "Hôtellerie-Restauration", "poste": "Serveuse", "dateDebut": "2025-09-15", "dateFin": "2025-12-19", "evaluation": "À suivre",
+        "entreprise": "Brasserie Toulouse", "adresseEntreprise": "3 place du Marché, 31000 Toulouse", "ville": "Toulouse", "cp": "31000",
+        "maitreNom": "Antoine Mercier", "maitreFonction": "Maître d'hôtel", "maitreTel": "06 56 78 90 12", "maitreEmail": "antoine.mercier@brasserietoulouse.fr" }
+    ]
+  },
+  {
+    "nom": "Dumas", "prenom": "Émile", "age": 24, "referent": "M. Morel", "statut": "Stage terminé",
+    "email": "emile.dumas@example.com", "tel": "00 00 00 00 06", "adresse": "15 allée des Nuages, 00000 Mont-des-Nuages",
+    "stages": [
+      { "domaine": "Logistique & Transport", "poste": "Préparateur de commandes", "dateDebut": "2025-02-10", "dateFin": "2025-05-09", "evaluation": "Positif",
+        "entreprise": "Entrepôt logistique Bordeaux", "adresseEntreprise": "17 quai des Bateliers, 33000 Bordeaux", "ville": "Bordeaux", "cp": "33000",
+        "maitreNom": "Lucie Bonnet", "maitreFonction": "Chef d'équipe entrepôt", "maitreTel": "06 67 89 01 23", "maitreEmail": "lucie.bonnet@entrepotbordeaux.fr" }
+    ]
+  },
+  {
+    "nom": "Fernandes", "prenom": "Inès", "age": 19, "referent": "Mme Girard", "statut": "En stage",
+    "email": "ines.fernandes@example.com", "tel": "00 00 00 00 07", "adresse": "16 avenue des Aurores, 00000 Bois-des-Aurores",
+    "stages": [
+      { "domaine": "Administration & Accueil", "poste": "Agent d'accueil", "dateDebut": "2025-10-01", "dateFin": "2026-01-16", "evaluation": "Positif",
+        "entreprise": "Mairie de Nantes", "adresseEntreprise": "29 rue Nationale, 44000 Nantes", "ville": "Nantes", "cp": "44000",
+        "maitreNom": "Hugo Lefèvre", "maitreFonction": "Responsable administratif", "maitreTel": "06 78 90 12 34", "maitreEmail": "hugo.lefevre@mairie-nantes.fr" }
+    ]
+  },
+  {
+    "nom": "Garnier", "prenom": "Sofiane", "age": 21, "referent": "M. Fontaine", "statut": "En stage",
+    "email": "sofiane.garnier@example.com", "tel": "00 00 00 00 08", "adresse": "17 impasse des Comètes, 00000 Pré-des-Comètes",
+    "stages": [
+      { "domaine": "Industrie & Mécanique", "poste": "Opérateur de production", "dateDebut": "2025-09-08", "dateFin": "2025-12-12", "evaluation": "Positif",
+        "entreprise": "Usine Strasbourg", "adresseEntreprise": "44 avenue Foch, 67000 Strasbourg", "ville": "Strasbourg", "cp": "67000",
+        "maitreNom": "Nadia Muller", "maitreFonction": "Responsable de production", "maitreTel": "06 89 01 23 45", "maitreEmail": "nadia.muller@usinestrasbourg.fr" }
+    ]
+  },
+  {
+    "nom": "Girard", "prenom": "Leïla", "age": 18, "referent": "Mme Lefèvre", "statut": "Stage terminé",
+    "email": "leila.girard@example.com", "tel": "00 00 00 00 09", "adresse": "18 rue des Lucioles, 00000 Val-des-Lucioles",
+    "stages": [
+      { "domaine": "Commerce & Vente", "poste": "Hôtesse de caisse", "dateDebut": "2025-04-07", "dateFin": "2025-07-04", "evaluation": "Embauche à la clé",
+        "entreprise": "Grande surface Lille", "adresseEntreprise": "9 boulevard Voltaire, 59000 Lille", "ville": "Lille", "cp": "59000",
+        "maitreNom": "Yanis Bouchard", "maitreFonction": "Chef de rayon", "maitreTel": "06 90 12 34 56", "maitreEmail": "yanis.bouchard@grandesurfacelille.fr" }
+    ]
+  },
+  {
+    "nom": "Henry", "prenom": "Mathis", "age": 23, "referent": "M. Marchand", "statut": "En recherche",
+    "email": "mathis.henry@example.com", "tel": "00 00 00 00 10", "adresse": "19 allée des Nuages, 00000 Mont-des-Nuages",
+    "stages": [
+      { "domaine": "BTP", "poste": "Électricien", "dateDebut": "2025-06-02", "dateFin": "2025-08-29", "evaluation": "À suivre",
+        "entreprise": "Électricité Petit", "adresseEntreprise": "26 rue Pasteur, 69007 Lyon", "ville": "Lyon", "cp": "69007",
+        "maitreNom": "Marc Petit", "maitreFonction": "Gérant de l'entreprise", "maitreTel": "06 01 23 45 67", "maitreEmail": "marc.petit@electricitepetit.fr" }
+    ]
+  },
+  {
+    "nom": "Kouamé", "prenom": "Nora", "age": 17, "referent": "Mme Benkhalifa", "statut": "En stage",
+    "email": "nora.kouame@example.com", "tel": "00 00 00 00 11", "adresse": "20 avenue des Aurores, 00000 Bois-des-Aurores",
+    "stages": [
+      { "domaine": "Santé & Social", "poste": "Aide-soignant", "dateDebut": "2025-09-22", "dateFin": "2026-01-09", "evaluation": "Positif",
+        "entreprise": "Clinique Montpellier", "adresseEntreprise": "11 rue des Écoles, 34000 Montpellier", "ville": "Montpellier", "cp": "34000",
+        "maitreNom": "Emma Roche", "maitreFonction": "Directeur d'établissement", "maitreTel": "06 12 45 78 01", "maitreEmail": "emma.roche@cliniquemontpellier.fr" }
+    ]
+  },
+  {
+    "nom": "Laurent", "prenom": "Ilyes", "age": 20, "referent": "M. Durand", "statut": "En stage",
+    "email": "ilyes.laurent@example.com", "tel": "00 00 00 00 12", "adresse": "21 impasse des Comètes, 00000 Pré-des-Comètes",
+    "stages": [
+      { "domaine": "Numérique & IT", "poste": "Développeur web junior", "dateDebut": "2025-10-13", "dateFin": "2026-02-06", "evaluation": "Positif",
+        "entreprise": "Agence web Rennes", "adresseEntreprise": "34 rue de Bretagne, 35000 Rennes", "ville": "Rennes", "cp": "35000",
+        "maitreNom": "Sarah Lemoine", "maitreFonction": "Lead développeur", "maitreTel": "06 23 56 89 12", "maitreEmail": "sarah.lemoine@agencewebrennes.fr" }
+    ]
+  },
+  {
+    "nom": "Moreau", "prenom": "Salomé", "age": 19, "referent": "Mme Lambert", "statut": "Stage terminé",
+    "email": "salome.moreau@example.com", "tel": "00 00 00 00 13", "adresse": "22 rue des Lucioles, 00000 Val-des-Lucioles",
+    "stages": [
+      { "domaine": "Hôtellerie-Restauration", "poste": "Commis de cuisine", "dateDebut": "2025-05-05", "dateFin": "2025-08-01", "evaluation": "Embauche à la clé",
+        "entreprise": "Restaurant Bernard", "adresseEntreprise": "7 place de la Mairie, 33000 Bordeaux", "ville": "Bordeaux", "cp": "33000",
+        "maitreNom": "Léa Bernard", "maitreFonction": "Chef de cuisine", "maitreTel": "06 34 67 90 23", "maitreEmail": "lea.bernard@restaurantbernard.fr" }
+    ]
+  },
+  {
+    "nom": "Nguyen", "prenom": "Jade", "age": 22, "referent": "M. Petit", "statut": "En stage",
+    "email": "jade.nguyen@example.com", "tel": "00 00 00 00 14", "adresse": "23 allée des Nuages, 00000 Mont-des-Nuages",
+    "stages": [
+      { "domaine": "Logistique & Transport", "poste": "Cariste", "dateDebut": "2025-09-29", "dateFin": "2025-12-26", "evaluation": "Positif",
+        "entreprise": "Plateforme logistique Marseille", "adresseEntreprise": "52 chemin des Vignes, 13006 Marseille", "ville": "Marseille", "cp": "13006",
+        "maitreNom": "Romain Vidal", "maitreFonction": "Responsable logistique", "maitreTel": "06 45 78 01 34", "maitreEmail": "romain.vidal@plateformemarseille.fr" }
+    ]
+  },
+  {
+    "nom": "Perrin", "prenom": "Nolan", "age": 18, "referent": "Mme Roux", "statut": "En recherche",
+    "email": "nolan.perrin@example.com", "tel": "00 00 00 00 15", "adresse": "24 avenue des Aurores, 00000 Bois-des-Aurores",
+    "stages": [
+      { "domaine": "Administration & Accueil", "poste": "Secrétaire administratif", "dateDebut": "2025-03-17", "dateFin": "2025-06-13", "evaluation": "Positif",
+        "entreprise": "Cabinet comptable Dupont", "adresseEntreprise": "15 avenue de la République, 44000 Nantes", "ville": "Nantes", "cp": "44000",
+        "maitreNom": "Chloé Dupont", "maitreFonction": "Directeur d'agence", "maitreTel": "06 56 89 12 45", "maitreEmail": "chloe.dupont@cabdupont.fr" }
+    ]
+  },
+  {
+    "nom": "Ribeiro", "prenom": "Tiago", "age": 25, "referent": "M. Morel", "statut": "Stage terminé",
+    "email": "tiago.ribeiro@example.com", "tel": "00 00 00 00 16", "adresse": "25 impasse des Comètes, 00000 Pré-des-Comètes",
+    "stages": [
+      { "domaine": "Industrie & Mécanique", "poste": "Soudeur", "dateDebut": "2025-02-24", "dateFin": "2025-05-23", "evaluation": "Embauche à la clé",
+        "entreprise": "Chaudronnerie Grenoble", "adresseEntreprise": "63 rue du Stade, 38000 Grenoble", "ville": "Grenoble", "cp": "38000",
+        "maitreNom": "Karim Faure", "maitreFonction": "Chef d'atelier", "maitreTel": "06 67 90 23 56", "maitreEmail": "karim.faure@chaudronneriegrenoble.fr" }
+    ]
+  },
+  {
+    "nom": "Robin", "prenom": "Louna", "age": 17, "referent": "Mme Girard", "statut": "En stage",
+    "email": "louna.robin@example.com", "tel": "00 00 00 00 17", "adresse": "26 rue des Lucioles, 00000 Val-des-Lucioles",
+    "stages": [
+      { "domaine": "Commerce & Vente", "poste": "Vendeuse en boulangerie", "dateDebut": "2025-10-20", "dateFin": "2026-01-23", "evaluation": "À suivre",
+        "entreprise": "Boulangerie Thomas", "adresseEntreprise": "19 rue des Acacias, 59000 Lille", "ville": "Lille", "cp": "59000",
+        "maitreNom": "Inès Thomas", "maitreFonction": "Responsable de boutique", "maitreTel": "06 78 01 34 67", "maitreEmail": "ines.thomas@boulangerietomas.fr" }
+    ]
+  },
+  {
+    "nom": "Sarr", "prenom": "Maya", "age": 20, "referent": "M. Fontaine", "statut": "En stage",
+    "email": "maya.sarr@example.com", "tel": "00 00 00 00 18", "adresse": "27 allée des Nuages, 00000 Mont-des-Nuages",
+    "stages": [
+      { "domaine": "Santé & Social", "poste": "Aide à domicile", "dateDebut": "2025-09-08", "dateFin": "2025-12-19", "evaluation": "Positif",
+        "entreprise": "Aide à domicile Dijon", "adresseEntreprise": "48 allée des Tilleuls, 21000 Dijon", "ville": "Dijon", "cp": "21000",
+        "maitreNom": "Nina Rivière", "maitreFonction": "Responsable de secteur", "maitreTel": "06 89 12 45 78", "maitreEmail": "nina.riviere@aad-dijon.fr" }
+    ]
+  },
+  {
+    "nom": "Simon", "prenom": "Axel", "age": 21, "referent": "M. Marchand", "statut": "Stage terminé",
+    "email": "axel.simon@example.com", "tel": "00 00 00 00 19", "adresse": "28 avenue des Aurores, 00000 Bois-des-Aurores",
+    "stages": [
+      { "domaine": "BTP", "poste": "Peintre en bâtiment", "dateDebut": "2025-04-14", "dateFin": "2025-07-11", "evaluation": "Positif",
+        "entreprise": "Rénovation Rouen", "adresseEntreprise": "31 rue des Roses, 76000 Rouen", "ville": "Rouen", "cp": "76000",
+        "maitreNom": "Oscar Carpentier", "maitreFonction": "Conducteur de travaux", "maitreTel": "06 90 23 56 89", "maitreEmail": "oscar.carpentier@renovationrouen.fr" }
+    ]
+  },
+  {
+    "nom": "Vasseur", "prenom": "Naël", "age": 18, "referent": "Mme Lefèvre", "statut": "En stage",
+    "email": "nael.vasseur@example.com", "tel": "00 00 00 00 20", "adresse": "29 impasse des Comètes, 00000 Pré-des-Comètes",
+    "stages": [
+      { "domaine": "Numérique & IT", "poste": "Monteur-câbleur réseau", "dateDebut": "2025-11-03", "dateFin": "2026-02-13", "evaluation": "Positif",
+        "entreprise": "Services informatiques Amiens", "adresseEntreprise": "55 rue du Commerce, 80000 Amiens", "ville": "Amiens", "cp": "80000",
+        "maitreNom": "Théo Noël", "maitreFonction": "Administrateur systèmes", "maitreTel": "06 01 34 67 90", "maitreEmail": "theo.noel@si-amiens.fr" }
+    ]
+  }
+]

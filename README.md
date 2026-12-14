@@ -1,36 +1,41 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CRM E2C — Suivi des stages & réseau d'entreprises partenaires
 
-## Getting Started
+Application web monopage (aucun build nécessaire) destinée aux formateurs et chargés de
+relations entreprises d'une École de la Deuxième Chance.
 
-First, run the development server:
+## Lancer l'application
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Ouvrir simplement `index.html` dans un navigateur (connexion Internet requise pour les
+bibliothèques CDN : Tailwind CSS, Chart.js, Leaflet/OpenStreetMap, Lucide Icons).
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Contenu
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Fichier | Rôle |
+|---|---|
+| `index.html` | Structure des 4 vues (dashboard, explorateur, carte, gestion) |
+| `css/style.css` | Styles complémentaires (cartes, badges, marqueurs carte…) |
+| `js/data.js` | Génération déterministe des données : **257 stagiaires** (dont les 20 jeunes du fichier Excel), leurs stages (1 à 3) et les entreprises partenaires avec coordonnées GPS France |
+| `js/app.js` | Logique : KPIs, graphiques Chart.js avec drill-down, recherche/filtres, drawer détail, carte Leaflet avec clusters, formulaire d'ajout, import CSV/JSON, export CSV |
+| `exemple-import-20-stagiaires.json` / `.csv` | Fichier d'exemple des 20 stagiaires (à importer via la vue « Gestion & import ») |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Vues
 
-## Learn More
+1. **Tableau de bord** — KPIs (stagiaires, stages, entreprises, taux satisfaction/embauche),
+   graphique en barres des stages par domaine (cliquer = drill-down vers l'explorateur filtré),
+   donut des statuts, courbe des placements mensuels 2025.
+2. **Stagiaires & domaines** — recherche instantanée + filtres combinables, fiches cliquables :
+   drawer avec historique des stages, fiche maître de stage (copier l'email, appeler) et mini-carte.
+3. **Carte des entreprises** — Leaflet + clusters, marqueurs colorés par domaine, filtre par
+   domaine, infobulle avec coordonnées du maître de stage et stagiaires accueillis.
+4. **Gestion & import** — ajout manuel stagiaire + stage, import CSV/JSON (ex. les 20 jeunes),
+   export CSV des données filtrées.
 
-To learn more about Next.js, take a look at the following resources:
+## Format d'import
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- **JSON** : tableau de stagiaires, chacun avec un sous-tableau `stages` (voir l'exemple).
+- **CSV** (séparateur `;`, guillemets autour des champs) : une ligne par stage, en-têtes
+  `nom, prenom, age, referent, statut, email, tel, adresse, domaine, poste, dateDebut, dateFin,
+  evaluation, entreprise, adresseEntreprise, ville, cp, maitreNom, maitreFonction, maitreTel, maitreEmail`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Les en-têtes sont tolérants (accents, variantes « Téléphone fictif », « Adresse postale fictive »…),
+et le domaine peut être saisi librement (« BTP », « Santé & Social »…).
